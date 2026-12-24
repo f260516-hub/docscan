@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docscan: scan documents with your camera</title>
+<meta name="description" content="Turn photos of documents into clean, flat, PDF-ready scans. Edge detection, perspective correction and adaptive thresholding, all in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Docscan</h1>
+  <p>Photograph a page, and get a flat, clean scan. Everything runs on your device.</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <label class="button primary">Take or choose a photo<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
+      <button id="sample">Try a sample</button>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="src" aria-label="Photo with detected page corners"></canvas>
+      <p id="hint" class="muted">The detected page edges appear here. Drag the corners to adjust them.</p>
+    </div>
+    <div class="row">
+      <button id="scan" class="primary" disabled>Flatten page</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <label>Look
+        <select id="mode"><option value="color">Colour, cleaned up</option><option value="bw" selected>Black and white document</option><option value="original">Original</option></select>
+      </label>
+      <button id="add" disabled>Add page</button>
+    </div>
+    <canvas id="out" aria-label="Flattened scan"></canvas>
+    <h2>Pages <span id="count" class="muted">(0)</span></h2>
+    <div id="pages" class="pages"></div>
+    <div class="row"><button id="pdf" class="primary" disabled>Download PDF</button><button id="png" disabled>Download image</button></div>
+  </section>
+</main>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/docscan">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

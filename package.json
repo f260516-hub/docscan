@@ -1,0 +1,9 @@
+{
+  "name": "docscan",
+  "version": "1.0.0",
+  "description": "Document scanner in the browser: edge detection, Hough lines, perspective correction, adaptive thresholding and PDF export, all from scratch",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
